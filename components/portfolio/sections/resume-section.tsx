@@ -1,17 +1,12 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Download, FileText, ExternalLink } from 'lucide-react'
+import { Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
+  visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
 }
 
 const itemVariants = {
@@ -25,106 +20,161 @@ export function ResumeSection() {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="space-y-8"
+      className="space-y-8 max-w-3xl"
     >
-      <motion.div variants={itemVariants}>
-        <h2 className="text-3xl font-bold text-foreground mb-2">Resume</h2>
-        <p className="text-muted-foreground">My professional background</p>
-      </motion.div>
-
-      <motion.div
-        variants={itemVariants}
-        className="flex flex-col sm:flex-row gap-4"
-      >
-      <Button asChild size="lg" className="gap-2">
-        <a href="/resume.pdf" download>
-          <Download className="w-4 h-4" />
-          Download Resume (PDF)
-        </a>
-      </Button>
-
-      <Button asChild variant="outline" size="lg" className="gap-2">
-        <a href="/cover-letter.pdf" target="_blank">
-          <FileText className="w-4 h-4" />
-          View Cover Letter
-        </a>
-      </Button>
-          </motion.div>
-
-      <motion.div variants={itemVariants} className="space-y-6">
-        <h3 className="text-xl font-semibold text-foreground">Experience</h3>
-
-        <div className="space-y-4">
-          <TimelineItem
-            title="Web Developer / Customer Support"
-            company="Prodigy Parts Corp., Etobicoke, ON"
-            period="May 2025 - Present"
-            description="Developed and maintained product and content updates for the company website. Assisted with debugging front-end issues and optimizing UI for better customer experience. Provided customer service via phone, email, and in-person, resolving issues. Identified recurring customer pain points and proposed system-level improvements."
-          />
-          <TimelineItem
-            title="Open Lab Monitor"
-            company="George Brown Polytechnic"
-            period="May 2025 - August 2025"
-            description="Provided technical assistance to students in programming labs, troubleshooting code and development environment issues. Supported students with debugging, version control, and software setup. Ensured lab systems functioned properly and reported technical inconsistencies."
-          />
+      {/* Header */}
+      <motion.div variants={itemVariants} className="space-y-1">
+        <h2 className="text-2xl font-bold text-foreground">Rishamnoor Kaur</h2>
+        <p className="text-sm text-muted-foreground">
+          +1 (437) 808-0635 · rishamsandhu01@gmail.com · Brampton, ON · github.com/rishamsandhuu
+        </p>
+        <div className="pt-2">
+          <Button asChild size="sm" className="gap-2">
+            <a href="/resume.pdf" download>
+              <Download className="w-3 h-3" />
+              Download PDF
+            </a>
+          </Button>
         </div>
       </motion.div>
 
-      <motion.div variants={itemVariants} className="space-y-6">
-        <h3 className="text-xl font-semibold text-foreground">Volunteering</h3>
-
-        <div className="space-y-4">
-           <TimelineItem
-            title="Social Media Designer"
-            company="Empire Cleaning Services, Toronto, ON"
-            period="July 2025 - Dec 2025"
-            description="Designed and developed a dynamic website to enhance Empire Cleaning Services's online presence. Created visually appealing Instagram content, logos, and business cards to establish a cohesive brand identity. Developed digital branding materials that increased engagement and client acquisition."
-          />
+      {/* Skills */}
+      <motion.div variants={itemVariants} className="space-y-3">
+        <SectionHeader title="Technical Skills" />
+        <div className="space-y-1 text-sm">
+          <SkillRow label="Languages" value="JavaScript, SQL, Python, Java, C#, HTML/CSS" />
+          <SkillRow label="Frameworks & Libraries" value="ASP.NET, Bootstrap, React, Node.js, Express" />
+          <SkillRow label="Databases" value="SQL Server, PostgreSQL" />
+          <SkillRow label="Tools" value="Git, VS Code, Docker, Visual Studio, IntelliJ, Eclipse, REST APIs" />
         </div>
       </motion.div>
 
-      <motion.div variants={itemVariants} className="space-y-6">
-        <h3 className="text-xl font-semibold text-foreground">Education</h3>
+      {/* Work Experience */}
+      <motion.div variants={itemVariants} className="space-y-4">
+        <SectionHeader title="Work Experience" />
+        <TimelineItem
+          title="Web Developer / Customer Support"
+          company="Prodigy Parts Corp."
+          location="Etobicoke, ON"
+          period="May 2025 – Present"
+          bullets={[
+            "Proposed and led development of a special-order system within the internal order management platform, directly contributing to a 20% increase in sales.",
+            "Debugged and maintained product and content pages, using Git and GitHub for version control in a live production environment.",
+            "Translated recurring customer feedback into development improvements, bridging the gap between end users and the codebase.",
+          ]}
+        />
+        <TimelineItem
+          title="Peer Tutor"
+          company="George Brown College"
+          location="Toronto, ON"
+          period="May 2025 – August 2025"
+          bullets={[
+            "Tutored students one-on-one in programming, debugging, and development workflows across multiple languages and frameworks.",
+            "Helped peers resolve issues with version control, environment setup, and language-specific concepts.",
+          ]}
+        />
+        <TimelineItem
+          title="Evening Dispatcher"
+          company="Automan Express Inc."
+          location="Bolton, ON"
+          period="March 2024 – April 2025"
+          bullets={[
+            "Dispatched drivers daily using TranzPlus, coordinating routes, managing loads, and tracking live shipments.",
+            "Coordinated between drivers, customers, and management, developing a sharp instinct for how software needs to perform under real operational demands.",
+          ]}
+        />
+      </motion.div>
 
-        <div className="p-4 rounded-xl bg-secondary/50 border border-border">
-          <div className="flex items-start justify-between">
-            <div>
-              <h4 className="font-medium text-foreground">
-                Computer Programming and Analysis, Advanced Diploma
-              </h4>
-              <p className="text-muted-foreground">George Brown College</p>
-              <p className="text-sm text-muted-foreground mt-1">2024 - 2026</p>
-            </div>
-            <ExternalLink className="w-4 h-4 text-muted-foreground" />
-          </div>
-        </div>
+      {/* Volunteer */}
+      <motion.div variants={itemVariants} className="space-y-4">
+        <SectionHeader title="Volunteer Experience" />
+        <TimelineItem
+          title="Freelance Designer & Web Developer"
+          company="Various Clients"
+          location="Remote"
+          period="Sep 2023 – Nov 2025"
+          bullets={[
+            "Designed and developed websites for multiple small businesses, improving their online presence and brand identity.",
+            "Produced branding assets including logos, social media content, and marketing materials tailored to each client's needs.",
+          ]}
+        />
+      </motion.div>
+
+      {/* Awards */}
+      <motion.div variants={itemVariants} className="space-y-4">
+        <SectionHeader title="Awards & Achievements" />
+        <TimelineItem
+          title="IEEEXtreme 18.0 Programming Competition"
+          period="October 2024"
+          bullets={[
+            "Ranked #17 in Canada out of hundreds of competing teams in IEEE's global 24-hour competitive programming challenge.",
+          ]}
+        />
+      </motion.div>
+
+      {/* Education */}
+      <motion.div variants={itemVariants} className="space-y-4">
+        <SectionHeader title="Education" />
+        <TimelineItem
+          title="Computer Programming and Analysis, Advanced Diploma"
+          company="George Brown College"
+          location="Toronto, ON"
+          period="2024 – 2026"
+          bullets={[]}
+        />
       </motion.div>
     </motion.div>
+  )
+}
+
+function SectionHeader({ title }: { title: string }) {
+  return (
+    <div className="space-y-1">
+      <h3 className="text-base font-semibold uppercase tracking-wide text-foreground">{title}</h3>
+      <div className="border-t border-border" />
+    </div>
+  )
+}
+
+function SkillRow({ label, value }: { label: string; value: string }) {
+  return (
+    <p className="text-foreground/80">
+      <span className="font-medium text-foreground">{label}: </span>
+      {value}
+    </p>
   )
 }
 
 function TimelineItem({
   title,
   company,
+  location,
   period,
-  description
+  bullets,
 }: {
   title: string
-  company: string
+  company?: string
+  location?: string
   period: string
-  description: string
+  bullets: string[]
 }) {
   return (
-    <div className="relative pl-6 border-l-2 border-border hover:border-accent transition-colors">
-      <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-background border-2 border-accent" />
-      <div className="space-y-2">
-        <div>
-          <h4 className="font-medium text-foreground">{title}</h4>
-          <p className="text-accent">{company}</p>
-          <p className="text-sm text-muted-foreground">{period}</p>
-        </div>
-        <p className="text-foreground/80 leading-relaxed">{description}</p>
+    <div className="space-y-1">
+      <div className="flex items-start justify-between gap-4">
+        <h4 className="font-medium text-foreground">{title}</h4>
+        <span className="text-sm text-muted-foreground whitespace-nowrap shrink-0">{period}</span>
       </div>
+      {(company || location) && (
+        <div className="flex items-start justify-between gap-4">
+          <p className="text-sm text-accent">{company}</p>
+          {location && <p className="text-sm text-muted-foreground whitespace-nowrap shrink-0">{location}</p>}
+        </div>
+      )}
+      {bullets.length > 0 && (
+        <ul className="mt-2 space-y-1 list-disc list-inside text-sm text-foreground/80 leading-relaxed">
+          {bullets.map((b, i) => <li key={i}>{b}</li>)}
+        </ul>
+      )}
     </div>
   )
 }

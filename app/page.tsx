@@ -11,14 +11,12 @@ import { ResumeSection } from '@/components/portfolio/sections/resume-section'
 import { ProjectsSection } from '@/components/portfolio/sections/projects-section'
 import { SkillsSection } from '@/components/portfolio/sections/skills-section'
 import { ContactSection } from '@/components/portfolio/sections/contact-section'
-import { CapstoneSection } from '@/components/portfolio/sections/capstone-section'
 
-type FolderType = 'about' | 'resume' | 'projects' | 'skills' | 'contact' | 'capstone' | null
+type FolderType = 'about' | 'resume' | 'projects' | 'skills' | 'contact'  | null
 
 const folders: { id: FolderType; label: string }[] = [
   { id: 'about', label: 'About Me' },
   { id: 'projects', label: 'Projects' },
-  { id: 'capstone', label: 'Capstone' },
   { id: 'skills', label: 'Skills' },
   { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact Me' },
@@ -30,17 +28,14 @@ const folderTitles: Record<Exclude<FolderType, null>, string> = {
   projects: 'Projects',
   skills: 'Skills',
   contact: 'Contact Me',
-  capstone: 'Capstone Project',
 }
 
-// Desktop scattered positions around center image
 const desktopPositions = [
-  { top: '8%', left: '8%' },      // About Me - top left
-  { top: '12%', right: '10%' },   // Projects - top right
-  { top: '45%', left: '3%' },     // Capstone - middle left
-  { top: '50%', right: '5%' },    // Skills - middle right
-  { bottom: '15%', left: '12%' }, // Resume - bottom left
-  { bottom: '10%', right: '15%' },// Contact Me - bottom right
+  { top: '15%', left: '8%' },      // About Me - top left
+  { top: '15%', right: '8%' },     // Projects - top right
+  { top: '50%', left: '3%' },      // Skills - middle left
+  { bottom: '18%', left: '10%' },  // Resume - bottom left
+  { bottom: '15%', right: '10%' }, // Contact Me - bottom right
 ]
 
 export default function Home() {
@@ -66,8 +61,6 @@ export default function Home() {
         return <SkillsSection />
       case 'contact':
         return <ContactSection />
-      case 'capstone':
-        return <CapstoneSection />
       default:
         return null
     }

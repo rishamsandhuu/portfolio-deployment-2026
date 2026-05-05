@@ -19,20 +19,20 @@ const itemVariants = {
 
 const skillCategories = [
   {
-    name: "Frontend",
-    skills: ["React", "Next.js", "TypeScript", "Vue.js", "Tailwind CSS", "Framer Motion"]
+    name: "Languages",
+    skills: ["JavaScript", "Python", "Java", "C#", "SQL", "HTML", "CSS"]
   },
   {
-    name: "Backend",
-    skills: ["Node.js", "Python", "PostgreSQL", "MongoDB", "Redis", "GraphQL"]
+    name: "Frameworks & Libraries",
+    skills: ["React", "Node.js", "Express", "ASP.NET", "Bootstrap", "jQuery"]
   },
   {
-    name: "DevOps & Tools",
-    skills: ["Docker", "AWS", "Vercel", "Git", "CI/CD", "Linux"]
+    name: "Databases",
+    skills: ["MongoDB", "SQL Server", "PostgreSQL"]
   },
   {
-    name: "Design",
-    skills: ["Figma", "UI/UX", "Responsive Design", "Accessibility", "Design Systems"]
+    name: "Tools & Platforms",
+    skills: ["Git", "GitHub", "VS Code", "Docker", "Visual Studio", "IntelliJ", "Eclipse", "Vercel", "REST APIs"]
   }
 ]
 
@@ -72,13 +72,13 @@ export function SkillsSection() {
       </div>
 
       {/* Proficiency Note */}
-      <motion.div 
+      <motion.div
         variants={itemVariants}
         className="p-4 rounded-xl bg-accent/5 border border-accent/20"
       >
         <p className="text-sm text-muted-foreground">
-          I am always learning and expanding my skillset. Currently exploring Web3 technologies, 
-          AI/ML integration, and advanced system design patterns.
+          Always learning and expanding my stack. Currently diving deeper into system design, 
+          and building full-stack applications end to end.
         </p>
       </motion.div>
     </motion.div>
